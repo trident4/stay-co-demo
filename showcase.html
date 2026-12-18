@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stay Co — Interactive Product Walkthrough</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --sand-50: #fbf9f5;
+        --sand-100: #f5efe6;
+        --sand-200: #e9decb;
+        --sand-300: #d6c5ad;
+        --charcoal: #191e1b;
+        --charcoal-muted: #56615b;
+        --terracotta: #c45532;
+        --terracotta-hover: #ad4726;
+        --terracotta-light: #fbeee9;
+        --forest: #14532d;
+        --forest-dark: #1b382b;
+        --sage-light: #eaf3ed;
+        --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --font-serif: "Playfair Display", Georgia, serif;
+        --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--sand-50);
+        color: var(--charcoal);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.5;
+      }
+
+      .container {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* Hero */
+      .hero {
+        border-bottom: 1px solid var(--sand-200);
+        background: linear-gradient(180deg, rgba(245, 239, 230, 0.72) 0%, var(--sand-50) 100%);
+        padding: 44px 0 36px;
+      }
+
+      .hero-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: var(--sage-light);
+        border: 1px solid #cfe3d5;
+        color: var(--forest);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .eyebrow-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--forest);
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border-radius: 12px;
+        font-family: var(--font-sans);
+        font-size: 12px;
+        font-weight: 600;
+        padding: 9px 14px;
+        cursor: pointer;
+        text-decoration: none;
+        border: 1px solid transparent;
+        transition: all 0.15s ease;
+      }
+
+      .btn-secondary {
+        background: #fff;
+        color: var(--charcoal);
+        border-color: var(--sand-200);
+      }
+
+      .btn-secondary:hover {
+        background: var(--sand-100);
+      }
+
+      .btn-primary {
+        background: var(--terracotta);
+        color: #fff;
+      }
+
+      .btn-primary:hover {
+        background: var(--terracotta-hover);
+      }
+
+      .btn-forest {
+        background: var(--forest);
+        color: #fff;
+      }
+
+      .btn-forest:hover {
+        background: var(--forest-dark);
+      }
+
+      h1.hero-title {
+        font-family: var(--font-serif);
+        font-size: clamp(2rem, 4vw, 3.1rem);
+        font-weight: 700;
+        line-height: 1.12;
+        margin: 0;
+        max-width: 820px;
+        letter-spacing: -0.02em;
+      }
+
+      h1.hero-title em {
+        color: var(--terracotta);
+        font-style: italic;
+      }
+
+      .hero-sub {
+        margin: 14px 0 0;
+        color: var(--charcoal-muted);
+        font-size: 16px;
+        max-width: 760px;
+      }
+
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 14px;
+        margin-top: 28px;
+      }
+
+      .kpi-card {
+        background: #fff;
+        border: 1px solid var(--sand-200);
+        border-radius: 16px;
+        padding: 16px 18px;
+        box-shadow: 0 1px 2px rgba(25, 30, 27, 0.04);
+      }
+
+      .kpi-label {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--charcoal-muted);
+        font-weight: 700;
+        margin: 0;
+      }
+
+      .kpi-value {
+        font-family: var(--font-serif);
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--forest);
+        margin: 4px 0 2px;
+      }
+
+      .kpi-detail {
+        font-size: 12px;
+        color: var(--charcoal-muted);
+        margin: 0;
+      }
+
+      /* Sticky Filter Bar */
+      .filter-bar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: rgba(251, 249, 245, 0.94);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--sand-200);
+        padding: 14px 0;
+      }
+
+      .filter-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .role-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .role-tab {
+        border: 1px solid var(--sand-200);
+        background: #fff;
+        color: var(--charcoal);
+        border-radius: 999px;
+        padding: 7px 15px;
+        font-family: var(--font-sans);
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+
+      .role-tab:hover {
+        background: var(--sand-100);
+      }
+
+      .role-tab.active {
+        background: var(--charcoal);
+        color: var(--sand-50);
+        border-color: var(--charcoal);
+      }
+
+      .filter-summary {
+        font-size: 12px;
+        color: var(--charcoal-muted);
+        margin: 0;
+      }
+
+      .filter-summary strong {
+        color: var(--forest);
+      }
+
+      /* Sections */
+      main {
+        padding: 40px 0 80px;
+      }
+
+      .section-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 22px;
+      }
+
+      .section-kicker {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--terracotta);
+        margin: 0 0 4px;
+      }
+
+      .section-kicker.forest {
+        color: var(--forest);
+      }
+
+      .section-title {
+        font-family: var(--font-serif);
+        font-size: clamp(1.5rem, 2.5vw, 1.95rem);
+        font-weight: 700;
+        margin: 0;
+      }
+
+      .tour-list {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+      }
+
+      /* Tour Card */
+      .tour-card {
+        background: #fff;
+        border: 1px solid var(--sand-200);
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 2px 6px rgba(25, 30, 27, 0.04);
+      }
+
+      .tour-header {
+        background: var(--sand-50);
+        border-bottom: 1px solid #f0e8da;
+        padding: 24px 28px;
+      }
+
+      .tour-meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+
+      .badge-group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .pill-mono {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 999px;
+      }
+
+      .pill-dark {
+        background: var(--charcoal);
+        color: var(--sand-50);
+      }
+
+      .pill-duration {
+        background: #fff;
+        color: var(--forest);
+        border: 1px solid #cfe3d5;
+      }
+
+      .pill-role {
+        font-size: 12px;
+        font-weight: 600;
+        padding: 4px 12px;
+        border-radius: 999px;
+        border: 1px solid transparent;
+      }
+
+      .role-visitor,
+      .role-resident {
+        background: var(--sage-light);
+        color: var(--forest);
+        border-color: #cfe3d5;
+      }
+
+      .role-mobile {
+        background: var(--terracotta-light);
+        color: var(--terracotta);
+        border-color: #f2cfc3;
+      }
+
+      .role-manager {
+        background: var(--sand-100);
+        color: var(--charcoal);
+        border-color: var(--sand-300);
+      }
+
+      .role-admin {
+        background: var(--charcoal);
+        color: var(--sand-50);
+        border-color: var(--charcoal);
+      }
+
+      .persona-pill {
+        font-size: 12px;
+        color: var(--charcoal-muted);
+        background: #fff;
+        border: 1px solid var(--sand-200);
+        border-radius: 999px;
+        padding: 4px 12px;
+      }
+
+      .tour-title {
+        font-family: var(--font-serif);
+        font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+        font-weight: 600;
+        margin: 0;
+      }
+
+      .tour-subtitle {
+        margin: 8px 0 0;
+        color: var(--charcoal-muted);
+        font-size: 15px;
+        max-width: 900px;
+      }
+
+      .routes-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-top: 14px;
+      }
+
+      .routes-label {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--charcoal-muted);
+      }
+
+      .route-code {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        background: #fff;
+        border: 1px solid var(--sand-200);
+        padding: 2px 8px;
+        border-radius: 6px;
+        color: var(--charcoal);
+      }
+
+      .tour-body {
+        display: grid;
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      }
+
+      @media (max-width: 980px) {
+        .tour-body {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .video-pane {
+        padding: 24px 28px;
+        background: rgba(245, 239, 230, 0.45);
+        border-right: 1px solid #f0e8da;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      @media (max-width: 980px) {
+        .video-pane {
+          border-right: none;
+          border-bottom: 1px solid #f0e8da;
+        }
+      }
+
+      .video-shell {
+        border-radius: 16px;
+        overflow: hidden;
+        background: var(--charcoal);
+        border: 1px solid var(--sand-300);
+      }
+
+      .video-shell video {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background: var(--charcoal);
+      }
+
+      .panel-box {
+        background: #fff;
+        border: 1px solid var(--sand-200);
+        border-radius: 16px;
+        padding: 16px;
+      }
+
+      .step-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+
+      .step-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+      }
+
+      .live-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--terracotta);
+      }
+
+      .step-clock {
+        font-family: var(--font-mono);
+        font-weight: 600;
+        color: var(--terracotta);
+      }
+
+      .step-count {
+        font-weight: 700;
+        color: var(--forest);
+      }
+
+      .step-nav-btns {
+        display: flex;
+        gap: 6px;
+      }
+
+      .mini-btn {
+        font-family: var(--font-sans);
+        font-size: 12px;
+        font-weight: 600;
+        padding: 5px 10px;
+        border-radius: 8px;
+        border: 1px solid var(--sand-200);
+        background: var(--sand-50);
+        color: var(--charcoal);
+        cursor: pointer;
+      }
+
+      .mini-btn:hover:not(:disabled) {
+        background: var(--sand-100);
+      }
+
+      .mini-btn:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+
+      .progress-track {
+        height: 6px;
+        width: 100%;
+        border-radius: 999px;
+        background: var(--sand-100);
+        overflow: hidden;
+        margin-bottom: 12px;
+      }
+
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        background: var(--terracotta);
+        transition: width 0.2s ease;
+      }
+
+      .callout-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .callout-title-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .callout-time {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 600;
+        padding: 2px 7px;
+        border-radius: 6px;
+        background: var(--terracotta-light);
+        color: var(--terracotta);
+      }
+
+      .callout-heading {
+        font-size: 16px;
+        font-weight: 700;
+        margin: 0;
+      }
+
+      .callout-desc {
+        margin: 6px 0 0;
+        font-size: 14px;
+        color: var(--charcoal-muted);
+      }
+
+      .why-heading {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--forest);
+        margin: 0 0 8px;
+      }
+
+      .why-summary {
+        margin: 0 0 10px;
+        font-size: 13.5px;
+        color: var(--charcoal-muted);
+      }
+
+      .why-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+
+      .why-list li {
+        font-size: 13px;
+        padding-left: 16px;
+        position: relative;
+      }
+
+      .why-list li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 8px;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--forest);
+      }
+
+      /* Chapters Column */
+      .chapters-pane {
+        padding: 24px 28px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .chapters-title {
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin: 0 0 4px;
+      }
+
+      .chapters-hint {
+        margin: 0 0 14px;
+        font-size: 12px;
+        color: var(--charcoal-muted);
+      }
+
+      .chapters-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .chapter-btn {
+        width: 100%;
+        text-align: left;
+        padding: 13px 14px;
+        border-radius: 16px;
+        border: 1px solid var(--sand-200);
+        background: var(--sand-50);
+        cursor: pointer;
+        font-family: var(--font-sans);
+        transition: all 0.15s ease;
+      }
+
+      .chapter-btn:hover {
+        background: var(--sand-100);
+        border-color: var(--sand-300);
+      }
+
+      .chapter-btn.active {
+        background: rgba(251, 238, 233, 0.78);
+        border-color: var(--terracotta);
+        box-shadow: 0 0 0 2px rgba(196, 85, 50, 0.14);
+      }
+
+      .chapter-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .chapter-left {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        min-width: 0;
+        flex: 1 1 200px;
+      }
+
+      .chapter-time {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 600;
+        padding: 2px 7px;
+        border-radius: 6px;
+        background: #fff;
+        color: var(--charcoal);
+        border: 1px solid var(--sand-200);
+        flex-shrink: 0;
+      }
+
+      .chapter-btn.active .chapter-time {
+        background: var(--terracotta);
+        color: #fff;
+        border-color: var(--terracotta);
+      }
+
+      .chapter-name {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--charcoal);
+        line-height: 1.35;
+      }
+
+      .chapter-route {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--charcoal-muted);
+        flex-shrink: 0;
+      }
+
+      .chapter-desc {
+        margin: 6px 0 0;
+        font-size: 12px;
+        color: var(--charcoal-muted);
+        line-height: 1.45;
+      }
+
+      /* Gallery */
+      .gallery-section {
+        margin-top: 56px;
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+        gap: 22px;
+      }
+
+      .shot-card {
+        text-align: left;
+        background: #fff;
+        border: 1px solid var(--sand-200);
+        border-radius: 18px;
+        overflow: hidden;
+        cursor: pointer;
+        padding: 0;
+        font-family: var(--font-sans);
+        box-shadow: 0 1px 3px rgba(25, 30, 27, 0.04);
+        transition: all 0.2s ease;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .shot-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(25, 30, 27, 0.08);
+        border-color: rgba(196, 85, 50, 0.55);
+      }
+
+      .shot-thumb {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        background: var(--sand-100);
+        border-bottom: 1px solid #f0e8da;
+        overflow: hidden;
+      }
+
+      .shot-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top;
+        display: block;
+      }
+
+      .shot-body {
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .shot-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .shot-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--charcoal);
+        margin: 2px 0 0;
+      }
+
+      .shot-caption {
+        font-size: 12.5px;
+        color: var(--charcoal-muted);
+        margin: 0;
+      }
+
+      /* Lightbox */
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .lightbox.open {
+        display: flex;
+      }
+
+      .lightbox-backdrop {
+        position: fixed;
+        inset: 0;
+        border: 0;
+        background: rgba(25, 30, 27, 0.8);
+        backdrop-filter: blur(4px);
+      }
+
+      .lightbox-dialog {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 1020px;
+        max-height: 92vh;
+        background: var(--sand-50);
+        border: 1px solid var(--sand-200);
+        border-radius: 24px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      }
+
+      .lightbox-head,
+      .lightbox-foot {
+        background: #fff;
+        padding: 16px 20px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .lightbox-head {
+        border-bottom: 1px solid var(--sand-200);
+      }
+
+      .lightbox-foot {
+        border-top: 1px solid var(--sand-200);
+      }
+
+      .lightbox-title {
+        font-family: var(--font-serif);
+        font-size: 20px;
+        font-weight: 600;
+        margin: 4px 0 0;
+      }
+
+      .lightbox-media {
+        padding: 20px;
+        background: rgba(25, 30, 27, 0.05);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: auto;
+        flex: 1;
+      }
+
+      .lightbox-media img {
+        max-height: 64vh;
+        max-width: 100%;
+        border-radius: 12px;
+        border: 1px solid var(--sand-300);
+        background: #fff;
+      }
+
+      .lightbox-caption {
+        margin: 0;
+        font-size: 13.5px;
+        color: var(--charcoal-muted);
+        flex: 1;
+        min-width: 220px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="container">
+        <div class="hero-top">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Stay Co — Client Product Walkthrough
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-secondary" href="./gallery.html">Compact Raw Index</a>
+            <a class="btn btn-primary" href="#screenshot-gallery">Browse 24 Screens ↓</a>
+          </div>
+        </div>
+
+        <h1 class="hero-title">
+          Interactive Walkthrough Across <em>Every Stay Co Role</em>
+        </h1>
+        <p class="hero-sub">
+          Chapter-synced video walkthroughs and high-resolution screens covering visitor discovery,
+          date-aware pricing calculation, mobile UX, the resident daily living portal,
+          property manager operations, and super admin compliance.
+        </p>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <p class="kpi-label">Walkthrough Tours</p>
+            <p class="kpi-value">5</p>
+            <p class="kpi-detail">Narrated MP4 chapters (~90s total)</p>
+          </div>
+          <div class="kpi-card">
+            <p class="kpi-label">Hi-Res Screens</p>
+            <p class="kpi-value">24</p>
+            <p class="kpi-detail">Desktop + 390×844 mobile viewport</p>
+          </div>
+          <div class="kpi-card">
+            <p class="kpi-label">Seeded Cities</p>
+            <p class="kpi-value">5</p>
+            <p class="kpi-detail">Bengaluru · Delhi NCR · Goa · Mumbai · Pune</p>
+          </div>
+          <div class="kpi-card">
+            <p class="kpi-label">Portfolio Inventory</p>
+            <p class="kpi-value">10 / 55</p>
+            <p class="kpi-detail">Properties &amp; trackable co-living beds</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="filter-bar" aria-label="Role filter tabs">
+      <div class="container filter-inner">
+        <div class="role-tabs" role="tablist" id="role-tabs"></div>
+        <p class="filter-summary" id="filter-summary"></p>
+      </div>
+    </nav>
+
+    <main class="container">
+      <section aria-labelledby="tours-title">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Chaptered Video Walkthroughs</p>
+            <h2 class="section-title" id="tours-title">Guided Feature Tours (5)</h2>
+          </div>
+          <a class="btn btn-secondary" href="#screenshot-gallery">Jump to Screen Captures ↓</a>
+        </div>
+        <div class="tour-list" id="tour-list"></div>
+      </section>
+
+      <section class="gallery-section" id="screenshot-gallery" aria-labelledby="gallery-title">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker forest">Screen-by-Screen Reference</p>
+            <h2 class="section-title" id="gallery-title">Captured UI Gallery (24)</h2>
+          </div>
+          <p class="filter-summary">Click any card to open the high-res viewer (Esc / ← / → keys supported).</p>
+        </div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </section>
+    </main>
+
+    <div
+      class="lightbox"
+      id="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lightbox-title"
+    >
+      <button
+        type="button"
+        class="lightbox-backdrop"
+        id="lightbox-backdrop"
+        aria-label="Close preview"
+      ></button>
+      <div class="lightbox-dialog">
+        <div class="lightbox-head">
+          <div>
+            <div class="badge-group" id="lightbox-badges"></div>
+            <h3 class="lightbox-title" id="lightbox-title"></h3>
+          </div>
+          <button type="button" class="btn btn-secondary" id="lightbox-close">Close (Esc)</button>
+        </div>
+        <div class="lightbox-media">
+          <img id="lightbox-img" alt="" />
+        </div>
+        <div class="lightbox-foot">
+          <p class="lightbox-caption" id="lightbox-caption"></p>
+          <div class="step-nav-btns">
+            <button type="button" class="btn btn-secondary" id="lightbox-prev">← Previous</button>
+            <button type="button" class="btn btn-forest" id="lightbox-next">Next →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const ROLE_FILTERS = [
+        { id: "all", label: "All Walkthroughs", badge: "5 videos · 24 screens", description: "Complete product tour across customer discovery, mobile web, resident self-service, property staff, and platform admin." },
+        { id: "visitor", label: "Visitor & Booking", badge: "1 video · 8 screens", description: "Hero discovery, interactive city & map filters, dynamic date pricing, OTP login, checkout hold, and cancellation." },
+        { id: "mobile", label: "Mobile Responsive", badge: "1 video · 2 screens", description: "Full-feature mobile web layout (390x844) with slide-out role drawer, property cards, and touch date/room pickers." },
+        { id: "resident", label: "Resident Portal", badge: "1 video · 6 screens", description: "Invoices & itemized breakdowns, threaded support tickets, 30-day move-out notices, community hub, and KYC profile." },
+        { id: "manager", label: "Property Manager", badge: "1 video · 2 screens", description: "Least-privilege /operator workspace scoped to assigned properties with Room & Bed drawer and local staff queues." },
+        { id: "admin", label: "Admin Console", badge: "1 video · 6 screens", description: "Global portfolio command center covering bookings, KYC review approvals, support SLAs, check-out settlements, and audit logs." }
+      ];
+
+      const SHOWCASE_VIDEOS = [
+        {
+          id: "tour-visitor",
+          stepNumber: "01",
+          role: "visitor",
+          roleLabel: "Visitor & Booking",
+          title: "End-to-End Visitor Discovery, Dynamic Pricing & Booking",
+          subtitle: "From homepage discovery and Leaflet geo-map exploration to live date pricing, Email OTP sign-in, bed hold, token payment, and cancellation.",
+          filename: "01-visitor-discovery-and-booking.mp4",
+          poster: "01-home-desktop.png",
+          durationSeconds: 35.5,
+          durationLabel: "0:36",
+          persona: "Visitor (Rohit · visitor.rohit@stayco.local)",
+          routes: ["/", "/properties", "/properties/stay-co-koramangala", "/login", "/checkout", "/bookings"],
+          summary: "Follows a prospective resident through city discovery across 5 hubs (Bengaluru, Delhi NCR, Goa, Mumbai, Pune), interactive map filtering, real-time room & bed pricing across selected check-in/out dates, passwordless Email OTP login, bed hold, payment confirmation, and My Bookings cancellation.",
+          whyItMatters: [
+            "Replaces static monthly estimates with transparent nightly/monthly stay totals and security deposit calculations locked across checkout.",
+            "Zero-password Email OTP onboarding keeps booking intent intact from property selection through confirmation.",
+            "Self-service My Bookings flow lets customers inspect confirmed stays or cancel directly with clear status transitions."
+          ],
+          chapters: [
+            { id: "v1-hero", start: 0, end: 6, label: "0:00", title: "Home Hero & Explore by City", description: "Landing page with check-in/check-out quick search, 5 active cities, and curated Featured Properties.", route: "/", screenshot: "01-home-desktop.png" },
+            { id: "v1-listings", start: 6, end: 8, label: "0:06", title: "Co-Living Property Listings", description: "Browse filtered co-living homes with live minimum pricing, bed capacity, and instant city controls.", route: "/properties", screenshot: "02-properties-listings-desktop.png" },
+            { id: "v1-map", start: 8, end: 14, label: "0:08", title: "Interactive Geo Map & City Switch", description: "Toggle Leaflet map view to inspect neighborhood pins across Pune and Bengaluru listings.", route: "/properties?city=Pune", screenshot: "03-properties-map-view-desktop.png" },
+            { id: "v1-detail", start: 14, end: 19, label: "0:14", title: "Date Pricing & Four Sharing Selection", description: "Select Jan 6–11 (5 nights) at Stay Co Koramangala, pick Four Sharing (₹650/night · ₹3,250 total stay), and verify Booking Summary.", route: "/properties/stay-co-koramangala", screenshot: "04-property-detail-pricing-calendar-desktop.png" },
+            { id: "v1-otp", start: 19, end: 26, label: "0:19", title: "Passwordless Email OTP Sign-In", description: "Request and verify a 6-digit verification code via Email OTP without losing checkout context.", route: "/login", screenshot: "05-login-otp-desktop.png" },
+            { id: "v1-checkout", start: 26, end: 31, label: "0:26", title: "Bed Hold, Payment & Confirmation", description: "Lock bed inventory, complete UPI / Card / Net Banking token payment (₹3,250), and reach Booking Confirmed.", route: "/checkout", screenshot: "06-booking-checkout-payment-desktop.png" },
+            { id: "v1-bookings", start: 31, end: 35.5, label: "0:31", title: "My Bookings & Cancellation Modal", description: "Track confirmed and past bookings on /bookings and complete self-service booking cancellation.", route: "/bookings", screenshot: "08-my-bookings-desktop.png" }
+          ]
+        },
+        {
+          id: "tour-mobile",
+          stepNumber: "02",
+          role: "mobile",
+          roleLabel: "Mobile Responsive",
+          title: "Mobile Responsive Discovery, Drawer & Room Selection (390×844)",
+          subtitle: "Touch-first mobile layout with collapsible navigation drawer, responsive property cards, and stacked date/room controls.",
+          filename: "02-mobile-responsive-showcase.mp4",
+          poster: "09-mobile-home-drawer.png",
+          durationSeconds: 8.9,
+          durationLabel: "0:09",
+          persona: "Mobile Visitor (390×844 viewport)",
+          routes: ["/", "/properties", "/properties/stay-co-koramangala"],
+          summary: "Showcases mobile-first usability: slide-out navigation drawer accessing Explore, My Bookings, Resident Portal, and Sign In alongside responsive property and room selection cards.",
+          whyItMatters: [
+            "Ensures My Bookings, Profile, and Property Filters are never hidden on mobile screens.",
+            "Touch-friendly date range inputs and stacked room cards keep booking completion smooth on 390px screens."
+          ],
+          chapters: [
+            { id: "v2-hero", start: 0, end: 2, label: "0:00", title: "Mobile Hero & City Cards", description: "Clean vertical hierarchy for mobile search inputs and city discovery cards.", route: "/", screenshot: "09-mobile-home-drawer.png" },
+            { id: "v2-drawer", start: 2, end: 3, label: "0:02", title: "Slide-Out Hamburger Drawer", description: "Accessible drawer exposes Properties, My Bookings, Resident Portal, and Sign In.", route: "/", screenshot: "09-mobile-home-drawer.png" },
+            { id: "v2-listings", start: 3, end: 5, label: "0:03", title: "Mobile Property Cards & Filters", description: "Responsive listings stack cleanly with full photography and Stay Co Anjuna Beach House pricing.", route: "/properties", screenshot: "10-mobile-property-detail.png" },
+            { id: "v2-detail", start: 5, end: 8.9, label: "0:05", title: "Mobile Date Picker & Room Tiers", description: "Check-in/out date picker and sharing cards scale cleanly for touch booking on Stay Co Koramangala.", route: "/properties/stay-co-koramangala", screenshot: "10-mobile-property-detail.png" }
+          ]
+        },
+        {
+          id: "tour-resident",
+          stepNumber: "03",
+          role: "resident",
+          roleLabel: "Resident Portal",
+          title: "Resident Self-Service Portal, Invoices, Support & Profile",
+          subtitle: "Complete post-move-in portal: itemized rent ledger, two-way maintenance tickets, 30-day move-out notice, community hub, and KYC profile.",
+          filename: "03-resident-portal-and-profile.mp4",
+          poster: "11-resident-invoices-ledger-desktop.png",
+          durationSeconds: 19.1,
+          durationLabel: "0:19",
+          persona: "Resident (Arjun · resident.arjun@stayco.local)",
+          routes: ["/login", "/resident", "/profile"],
+          summary: "Demonstrates everyday resident self-service: Total Paid (₹43,000) KPIs, itemized rent breakdowns, support ticket conversation threads, 30-day move-out notice, community notices/mess/events, and /profile room + KYC status.",
+          whyItMatters: [
+            "Eliminates billing confusion with transparent line-item invoice modals for every rent cycle.",
+            "Centralizes support requests and threaded staff responses so maintenance SLAs stay trackable.",
+            "Connects daily community info (notices, mess menus, events) alongside formal 30-day move-out workflows."
+          ],
+          chapters: [
+            { id: "v3-login", start: 0, end: 3, label: "0:00", title: "Resident OTP Sign-In", description: "Signing in as active resident Arjun automatically unlocks the Resident Portal.", route: "/login", screenshot: "11-resident-invoices-ledger-desktop.png" },
+            { id: "v3-ledger", start: 3, end: 5, label: "0:03", title: "Rent Invoices & Ledger KPIs", description: "Top-level financial KPIs tracking Total Paid (₹43,000), Pending Dues, and invoice history.", route: "/resident", screenshot: "11-resident-invoices-ledger-desktop.png" },
+            { id: "v3-breakdown", start: 5, end: 7, label: "0:05", title: "Itemized Invoice Breakdown Modal", description: "Inspect individual invoice line items (room rent, mess charges, utilities, receipts).", route: "/resident", screenshot: "12-resident-invoice-breakdown-modal.png" },
+            { id: "v3-tickets", start: 7, end: 10.5, label: "0:07", title: "Support Tickets & Conversation Thread", description: "Raise maintenance/billing queries and exchange live threaded replies with staff.", route: "/resident", screenshot: "13-resident-tickets-and-thread-modal.png" },
+            { id: "v3-moveout", start: 10.5, end: 13.5, label: "0:10", title: "30-Day Move-Out Notice Submission", description: "Submit planned vacate dates with upfront 30-day notice policy validation.", route: "/resident", screenshot: "14-resident-move-out-and-community-desktop.png" },
+            { id: "v3-community", start: 13.5, end: 16, label: "0:13", title: "Community Hub: Notices, Mess & Events", description: "Switch cleanly between pinned house Notices, weekly Mess Menu schedules, and Events.", route: "/resident", screenshot: "15-resident-community-mess-events-desktop.png" },
+            { id: "v3-profile", start: 16, end: 19.1, label: "0:16", title: "Resident Profile, Room Assignment & KYC", description: "Personal details, assigned room & bed card, and verified KYC identity status on /profile.", route: "/profile", screenshot: "16-resident-profile-kyc-desktop.png" }
+          ]
+        },
+        {
+          id: "tour-manager",
+          stepNumber: "04",
+          role: "manager",
+          roleLabel: "Property Manager",
+          title: "Scoped Property Manager Workspace (/operator)",
+          subtitle: "Property-scoped staff operations console with Room & Bed slide-over drawer, local support triage, and daily community management.",
+          filename: "04-property-manager-operator.mp4",
+          poster: "17-operator-manager-dashboard-desktop.png",
+          durationSeconds: 10.1,
+          durationLabel: "0:10",
+          persona: "Property Manager (manager@stayco.local)",
+          routes: ["/operator"],
+          summary: "Demonstrates strict role-based scoping for Property Managers: only assigned properties (3 properties, 18 total beds, 50% occupancy), live Room & Bed Manager drawer, local support triage, and property ops without Admin Audit Logs.",
+          whyItMatters: [
+            "Guarantees least-privilege multi-property data isolation—managers cannot access unassigned houses or global Audit Logs.",
+            "One-click Room & Bed Drawer accelerates front-desk inventory checks and room readiness coordination."
+          ],
+          chapters: [
+            { id: "v4-auth", start: 0, end: 3, label: "0:00", title: "Operator Role Sign-In", description: "OTP login grants access to the dedicated /operator workspace scoped to assigned buildings.", route: "/operator", screenshot: "17-operator-manager-dashboard-desktop.png" },
+            { id: "v4-kpis", start: 3, end: 5, label: "0:03", title: "Scoped Occupancy & Properties Grid", description: "Portfolio metrics reflect only assigned inventory: 3 properties, 18 beds, 50% occupancy.", route: "/operator", screenshot: "17-operator-manager-dashboard-desktop.png" },
+            { id: "v4-drawer", start: 5, end: 7, label: "0:05", title: "Room & Bed Manager Slide-Over Drawer", description: "Inspect room tiers and live per-bed statuses inside Stay Co Koramangala.", route: "/operator", screenshot: "18-operator-room-bed-drawer-desktop.png" },
+            { id: "v4-queues", start: 7, end: 10.1, label: "0:07", title: "Scoped Tickets, Property Ops & RBAC Guard", description: "Respond to scoped tickets, publish local notices/visitors, and enforce least-privilege blocking on /admin routes.", route: "/operator", screenshot: "17-operator-manager-dashboard-desktop.png" }
+          ]
+        },
+        {
+          id: "tour-admin",
+          stepNumber: "05",
+          role: "admin",
+          roleLabel: "Admin Console",
+          title: "Global Super Admin Operations & Compliance Console (/admin)",
+          subtitle: "Full platform command center: 10 properties, 55 beds, 63 bookings, KYC review approvals, support SLA assignment, move-out check-outs, and audit trail.",
+          filename: "05-admin-global-console.mp4",
+          poster: "19-admin-global-bookings-desktop.png",
+          durationSeconds: 15.8,
+          durationLabel: "0:16",
+          persona: "Super Admin (admin@stayco.local)",
+          routes: ["/admin"],
+          summary: "Walks through the complete Super Admin control plane across all 10 properties and 55 beds: inspecting 63 bookings, verifying KYC uploads with signed previews, assigning support tickets, processing move-out check-outs, logging gate visitors, and filtering Audit Logs.",
+          whyItMatters: [
+            "Gives leadership single-pane oversight across every city, booking, stay, and compliance queue.",
+            "Signed KYC previews with link refresh let reviewers approve/reject documents securely with reason logging.",
+            "Immutable Audit Logs filtered by Entity and Action provide enterprise traceability on every staff change."
+          ],
+          chapters: [
+            { id: "v5-overview", start: 0, end: 4, label: "0:00", title: "Global Portfolio (10 Properties · 55 Beds)", description: "Sign in as Super Admin and inspect platform-wide property inventory across all cities and room capacities.", route: "/admin", screenshot: "19-admin-global-bookings-desktop.png" },
+            { id: "v5-bookings", start: 4, end: 6, label: "0:04", title: "Global Bookings Ledger (63 Tracked)", description: "Inspect all platform bookings across check-in dates, bed assignments, payment totals, and cancellation statuses.", route: "/admin", screenshot: "19-admin-global-bookings-desktop.png" },
+            { id: "v5-kyc", start: 6, end: 8, label: "0:06", title: "KYC Verification Review Queue", description: "Review applicant ID submissions (e.g. Rohit Verma), refresh signed URLs, and approve or reject verification.", route: "/admin", screenshot: "20-admin-kyc-review-queue-desktop.png" },
+            { id: "v5-tickets", start: 8, end: 10, label: "0:08", title: "Support Ticket Assignment & Resolution", description: "Assign resident tickets to team members, inspect conversation history, post updates, and resolve open requests.", route: "/admin", screenshot: "21-admin-support-tickets-queue-desktop.png" },
+            { id: "v5-moveout", start: 10, end: 11, label: "0:10", title: "Move-Out Check-Out Settlement Queue", description: "Process scheduled resident move-outs, settle deposits/dues, and transition beds cleanly back to available inventory.", route: "/admin", screenshot: "22-admin-move-out-queue-desktop.png" },
+            { id: "v5-ops", start: 11, end: 13, label: "0:11", title: "Property Ops & Visitor Gate Log", description: "Create house announcements, update weekly mess/events/services, and track visitor gate check-in/out entries.", route: "/admin", screenshot: "23-admin-property-ops-notices-visitors-desktop.png" },
+            { id: "v5-audit", start: 13, end: 15.8, label: "0:13", title: "Admin-Only Audit Logs Explorer", description: "Filter platform-wide audit events by Entity type and Action verb for complete compliance visibility.", route: "/admin", screenshot: "24-admin-audit-logs-desktop.png" }
+          ]
+        }
+      ];
+
+      const SHOWCASE_SCREENSHOTS = [
+        { id: "shot-01", role: "visitor", roleLabel: "Visitor", title: "Home Hero & Explore by City", caption: "Editorial landing with check-in/out bar, 5 live cities, and Featured Properties.", filename: "01-home-desktop.png", route: "/" },
+        { id: "shot-02", role: "visitor", roleLabel: "Visitor", title: "Properties Directory & Filters", caption: "Co-living catalog showing starting rates, city tags, ratings, and sharing options.", filename: "02-properties-listings-desktop.png", route: "/properties" },
+        { id: "shot-03", role: "visitor", roleLabel: "Visitor", title: "Interactive Geo Map View", caption: "Clustered Leaflet map exploring Bengaluru and Pune residences.", filename: "03-properties-map-view-desktop.png", route: "/properties" },
+        { id: "shot-04", role: "visitor", roleLabel: "Visitor", title: "Property Detail & Dynamic Pricing", caption: "Stay Co Koramangala date calendar with Four Sharing pricing (₹650/night · ₹3,250 total) synced to Booking Summary.", filename: "04-property-detail-pricing-calendar-desktop.png", route: "/properties/stay-co-koramangala" },
+        { id: "shot-05", role: "visitor", roleLabel: "Visitor", title: "Passwordless Email OTP Sign-In", caption: "Zero-password 6-digit Email OTP onboarding screen preserving checkout state.", filename: "05-login-otp-desktop.png", route: "/login" },
+        { id: "shot-06", role: "visitor", roleLabel: "Visitor", title: "Booking Checkout & Payment Step", caption: "Room hold summary, security deposit breakdown, and UPI / Card / Net Banking payment UI.", filename: "06-booking-checkout-payment-desktop.png", route: "/checkout" },
+        { id: "shot-07", role: "visitor", roleLabel: "Visitor", title: "Booking Confirmed Screen", caption: "Instant confirmation state displaying stay dates, paid token amount, and reference.", filename: "07-booking-confirmed-desktop.png", route: "/checkout" },
+        { id: "shot-08", role: "visitor", roleLabel: "Visitor", title: "My Bookings & Cancellation", caption: "Customer bookings hub listing active and past bookings with cancellation modal.", filename: "08-my-bookings-desktop.png", route: "/bookings" },
+        { id: "shot-09", role: "mobile", roleLabel: "Mobile", title: "Mobile Home & Slide-Out Drawer (390×844)", caption: "Hamburger drawer surfacing Explore, My Bookings, Resident Portal, Profile, and Login.", filename: "09-mobile-home-drawer.png", route: "/" },
+        { id: "shot-10", role: "mobile", roleLabel: "Mobile", title: "Mobile Property Detail & Room Cards", caption: "Stacked mobile date picker, live bed counts, and room selection summary.", filename: "10-mobile-property-detail.png", route: "/properties/stay-co-koramangala" },
+        { id: "shot-11", role: "resident", roleLabel: "Resident", title: "Resident Rent Invoices & Ledger KPIs", caption: "Summary cards highlighting ₹43,000 Total Paid alongside pending and paid invoices.", filename: "11-resident-invoices-ledger-desktop.png", route: "/resident" },
+        { id: "shot-12", role: "resident", roleLabel: "Resident", title: "Itemized Invoice Breakdown Modal", caption: "Line-item breakdown separating room rent, mess charges, and extra dues.", filename: "12-resident-invoice-breakdown-modal.png", route: "/resident" },
+        { id: "shot-13", role: "resident", roleLabel: "Resident", title: "Support Tickets & Conversation Thread", caption: "Interactive support ticket thread connecting residents directly with staff replies.", filename: "13-resident-tickets-and-thread-modal.png", route: "/resident" },
+        { id: "shot-14", role: "resident", roleLabel: "Resident", title: "30-Day Move-Out Notice & Policy", caption: "Self-service vacate notice submission enforcing 30-day policy rules.", filename: "14-resident-move-out-and-community-desktop.png", route: "/resident" },
+        { id: "shot-15", role: "resident", roleLabel: "Resident", title: "Community Hub: Mess Menu & Events", caption: "House notices, weekly mess timetable, and community event RSVP cards.", filename: "15-resident-community-mess-events-desktop.png", route: "/resident" },
+        { id: "shot-16", role: "resident", roleLabel: "Resident", title: "Resident Profile, Room & KYC", caption: "Assigned room & bed card alongside KYC upload verification status.", filename: "16-resident-profile-kyc-desktop.png", route: "/profile" },
+        { id: "shot-17", role: "manager", roleLabel: "Manager", title: "Operator Scoped Dashboard (/operator)", caption: "Property Manager view scoped to 3 properties, 18 beds, and 50% live occupancy.", filename: "17-operator-manager-dashboard-desktop.png", route: "/operator" },
+        { id: "shot-18", role: "manager", roleLabel: "Manager", title: "Room & Bed Manager Slide-Over Drawer", caption: "Per-room sharing inventory and real-time bed status drawer for Stay Co Koramangala.", filename: "18-operator-room-bed-drawer-desktop.png", route: "/operator" },
+        { id: "shot-19", role: "admin", roleLabel: "Admin", title: "Global Admin Portfolio & Bookings (/admin)", caption: "Global control tower managing 10 properties, 55 beds, and 63 platform bookings.", filename: "19-admin-global-bookings-desktop.png", route: "/admin" },
+        { id: "shot-20", role: "admin", roleLabel: "Admin", title: "KYC Verification Review Queue", caption: "Inspect signed applicant KYC uploads, refresh document links, and approve or reject.", filename: "20-admin-kyc-review-queue-desktop.png", route: "/admin" },
+        { id: "shot-21", role: "admin", roleLabel: "Admin", title: "Admin Support Tickets SLA Queue", caption: "Assign tickets to staff, inspect timelines, reply, and resolve open cases.", filename: "21-admin-support-tickets-queue-desktop.png", route: "/admin" },
+        { id: "shot-22", role: "admin", roleLabel: "Admin", title: "Move-Out Check-Out Queue", caption: "Operational queue for processing scheduled check-outs and deposit settlements.", filename: "22-admin-move-out-queue-desktop.png", route: "/admin" },
+        { id: "shot-23", role: "admin", roleLabel: "Admin", title: "Property Ops & Visitor Gate Log", caption: "Publish house notices and track visitor gate check-in/out audit logs.", filename: "23-admin-property-ops-notices-visitors-desktop.png", route: "/admin" },
+        { id: "shot-24", role: "admin", roleLabel: "Admin", title: "Admin-Only Immutable Audit Logs", caption: "Filter platform-wide audit trail by Entity type and Action for compliance.", filename: "24-admin-audit-logs-desktop.png", route: "/admin" }
+      ];
+
+      let activeRole = "all";
+      let lightboxIndex = null;
+      let galleryForModal = SHOWCASE_SCREENSHOTS;
+
+      function formatClock(sec) {
+        if (!Number.isFinite(sec) || sec < 0) return "0:00";
+        const whole = Math.floor(sec);
+        const mins = Math.floor(whole / 60);
+        const secs = whole % 60;
+        return mins + ":" + (secs < 10 ? "0" : "") + secs;
+      }
+
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      function getChapterForTime(video, time) {
+        for (let i = 0; i < video.chapters.length; i++) {
+          const ch = video.chapters[i];
+          if (time >= ch.start && (i === video.chapters.length - 1 || time < ch.end)) {
+            return { chapter: ch, index: i };
+          }
+        }
+        return { chapter: video.chapters[0], index: 0 };
+      }
+
+      function renderTabs() {
+        const tabsRoot = document.getElementById("role-tabs");
+        const summaryEl = document.getElementById("filter-summary");
+        tabsRoot.textContent = "";
+
+        ROLE_FILTERS.forEach((role) => {
+          const btn = el("button", "role-tab" + (role.id === activeRole ? " active" : ""), role.label);
+          btn.type = "button";
+          btn.setAttribute("role", "tab");
+          btn.setAttribute("aria-selected", role.id === activeRole ? "true" : "false");
+          btn.dataset.testid = "role-tab-" + role.id;
+          btn.addEventListener("click", () => {
+            activeRole = role.id;
+            renderAll();
+          });
+          tabsRoot.appendChild(btn);
+        });
+
+        const meta = ROLE_FILTERS.find((r) => r.id === activeRole) || ROLE_FILTERS[0];
+        summaryEl.textContent = "";
+        const strong = el("strong", "", meta.badge + ": ");
+        summaryEl.appendChild(strong);
+        summaryEl.appendChild(document.createTextNode(meta.description));
+      }
+
+      function openLightboxByFilename(filename) {
+        const visibleShots = getVisibleScreenshots();
+        let idx = visibleShots.findIndex((s) => s.filename === filename);
+        if (idx === -1) {
+          galleryForModal = SHOWCASE_SCREENSHOTS;
+          idx = SHOWCASE_SCREENSHOTS.findIndex((s) => s.filename === filename);
+        } else {
+          galleryForModal = visibleShots;
+        }
+        if (idx >= 0) openLightbox(idx, galleryForModal);
+      }
+
+      function renderTours() {
+        const listRoot = document.getElementById("tour-list");
+        const videos = activeRole === "all" ? SHOWCASE_VIDEOS : SHOWCASE_VIDEOS.filter((v) => v.role === activeRole);
+        document.getElementById("tours-title").textContent = "Guided Feature Tours (" + videos.length + ")";
+        listRoot.textContent = "";
+
+        videos.forEach((video) => {
+          const card = el("article", "tour-card");
+          card.id = video.id;
+          card.dataset.testid = "video-tour-" + video.id;
+
+          const header = el("div", "tour-header");
+          const metaRow = el("div", "tour-meta-row");
+          const badges = el("div", "badge-group");
+          badges.appendChild(el("span", "pill-mono pill-dark", "TOUR " + video.stepNumber));
+          badges.appendChild(el("span", "pill-role role-" + video.role, video.roleLabel));
+          badges.appendChild(el("span", "persona-pill", video.persona));
+          metaRow.appendChild(badges);
+          metaRow.appendChild(
+            el("span", "pill-mono pill-duration", video.chapters.length + " chapters · " + video.durationLabel)
+          );
+          header.appendChild(metaRow);
+          header.appendChild(el("h3", "tour-title", video.title));
+          header.appendChild(el("p", "tour-subtitle", video.subtitle));
+
+          const routesRow = el("div", "routes-row");
+          routesRow.appendChild(el("span", "routes-label", "Routes covered:"));
+          video.routes.forEach((rt) => routesRow.appendChild(el("code", "route-code", rt)));
+          header.appendChild(routesRow);
+          card.appendChild(header);
+
+          const body = el("div", "tour-body");
+
+          // Left Video Column
+          const videoPane = el("div", "video-pane");
+          const videoShell = el("div", "video-shell");
+          const videoEl = document.createElement("video");
+          videoEl.controls = true;
+          videoEl.playsInline = true;
+          videoEl.preload = "metadata";
+          videoEl.poster = "screenshots/" + video.poster;
+          videoEl.setAttribute("aria-label", video.title + " walkthrough video");
+          const sourceEl = document.createElement("source");
+          sourceEl.src = "videos/" + video.filename;
+          sourceEl.type = "video/mp4";
+          videoEl.appendChild(sourceEl);
+          videoShell.appendChild(videoEl);
+          videoPane.appendChild(videoShell);
+
+          // Step Callout Box
+          const stepBox = el("div", "panel-box");
+          const stepBar = el("div", "step-bar");
+          const stepStatus = el("div", "step-status");
+          stepStatus.appendChild(el("span", "live-dot"));
+          const clockEl = el("span", "step-clock", "0:00 / " + video.durationLabel);
+          const countEl = el("span", "step-count", "Active Step 1 of " + video.chapters.length);
+          stepStatus.appendChild(clockEl);
+          stepStatus.appendChild(countEl);
+          stepBar.appendChild(stepStatus);
+
+          const navBtns = el("div", "step-nav-btns");
+          const prevBtn = el("button", "mini-btn", "← Prev Step");
+          prevBtn.type = "button";
+          const nextBtn = el("button", "mini-btn", "Next Step →");
+          nextBtn.type = "button";
+          navBtns.appendChild(prevBtn);
+          navBtns.appendChild(nextBtn);
+          stepBar.appendChild(navBtns);
+          stepBox.appendChild(stepBar);
+
+          const progressTrack = el("div", "progress-track");
+          const progressFill = el("div", "progress-fill");
+          progressTrack.appendChild(progressFill);
+          stepBox.appendChild(progressTrack);
+
+          const calloutRow = el("div", "callout-row");
+          const calloutText = el("div");
+          calloutText.style.flex = "1";
+          const calloutTitleRow = el("div", "callout-title-row");
+          const calloutTime = el("span", "callout-time");
+          const calloutHeading = el("h4", "callout-heading");
+          calloutTitleRow.appendChild(calloutTime);
+          calloutTitleRow.appendChild(calloutHeading);
+          const calloutDesc = el("p", "callout-desc");
+          calloutText.appendChild(calloutTitleRow);
+          calloutText.appendChild(calloutDesc);
+          calloutRow.appendChild(calloutText);
+
+          const inspectBtn = el("button", "btn btn-forest", "Inspect Frame");
+          inspectBtn.type = "button";
+          calloutRow.appendChild(inspectBtn);
+          stepBox.appendChild(calloutRow);
+          videoPane.appendChild(stepBox);
+
+          // Why it matters box
+          const whyBox = el("div", "panel-box");
+          whyBox.appendChild(el("h4", "why-heading", "Why This Flow Matters for Stay Co"));
+          whyBox.appendChild(el("p", "why-summary", video.summary));
+          const whyList = el("ul", "why-list");
+          video.whyItMatters.forEach((pt) => whyList.appendChild(el("li", "", pt)));
+          whyBox.appendChild(whyList);
+          videoPane.appendChild(whyBox);
+          body.appendChild(videoPane);
+
+          // Right Chapters Column
+          const chaptersPane = el("div", "chapters-pane");
+          chaptersPane.appendChild(el("h4", "chapters-title", "Interactive Chapters"));
+          chaptersPane.appendChild(el("p", "chapters-hint", "Click any timestamp to seek the video directly to that step."));
+          const ol = el("ol", "chapters-list");
+          const chapterButtons = [];
+
+          let currentChapterIdx = 0;
+
+          function syncChapterUI(chapter, index, playbackTime) {
+            currentChapterIdx = index;
+            clockEl.textContent = formatClock(playbackTime) + " / " + video.durationLabel;
+            countEl.textContent = "Active Step " + (index + 1) + " of " + video.chapters.length;
+            const pct = Math.min(100, Math.max(0, (playbackTime / Math.max(1, video.durationSeconds)) * 100));
+            progressFill.style.width = pct + "%";
+            calloutTime.textContent = chapter.label;
+            calloutHeading.textContent = chapter.title;
+            calloutDesc.textContent = chapter.description;
+            prevBtn.disabled = index <= 0;
+            nextBtn.disabled = index >= video.chapters.length - 1;
+            chapterButtons.forEach((btn, i) => {
+              btn.classList.toggle("active", i === index);
+              if (i === index) btn.setAttribute("aria-current", "step");
+              else btn.removeAttribute("aria-current");
+            });
+          }
+
+          function seekToChapter(index) {
+            const chapter = video.chapters[index];
+            if (!chapter) return;
+            syncChapterUI(chapter, index, chapter.start);
+            try {
+              videoEl.currentTime = chapter.start;
+              const p = videoEl.play();
+              if (p && typeof p.catch === "function") p.catch(() => {});
+            } catch (_) {}
+          }
+
+          video.chapters.forEach((chapter, idx) => {
+            const li = el("li");
+            const btn = el("button", "chapter-btn");
+            btn.type = "button";
+            btn.dataset.testid = "chapter-btn-" + chapter.id;
+            const top = el("div", "chapter-top");
+            const left = el("div", "chapter-left");
+            left.appendChild(el("span", "chapter-time", chapter.label));
+            left.appendChild(el("span", "chapter-name", (idx + 1) + ". " + chapter.title));
+            top.appendChild(left);
+            top.appendChild(el("code", "chapter-route", chapter.route));
+            btn.appendChild(top);
+            btn.appendChild(el("p", "chapter-desc", chapter.description));
+            btn.addEventListener("click", () => seekToChapter(idx));
+            chapterButtons.push(btn);
+            li.appendChild(btn);
+            ol.appendChild(li);
+          });
+
+          prevBtn.addEventListener("click", () => seekToChapter(currentChapterIdx - 1));
+          nextBtn.addEventListener("click", () => seekToChapter(currentChapterIdx + 1));
+          inspectBtn.addEventListener("click", () => {
+            const activeCh = video.chapters[currentChapterIdx] || video.chapters[0];
+            openLightboxByFilename(activeCh.screenshot);
+          });
+
+          videoEl.addEventListener("timeupdate", () => {
+            const matched = getChapterForTime(video, videoEl.currentTime);
+            syncChapterUI(matched.chapter, matched.index, videoEl.currentTime);
+          });
+          videoEl.addEventListener("seeked", () => {
+            const matched = getChapterForTime(video, videoEl.currentTime);
+            syncChapterUI(matched.chapter, matched.index, videoEl.currentTime);
+          });
+
+          syncChapterUI(video.chapters[0], 0, 0);
+
+          chaptersPane.appendChild(ol);
+          body.appendChild(chaptersPane);
+          card.appendChild(body);
+          listRoot.appendChild(card);
+        });
+      }
+
+      function getVisibleScreenshots() {
+        return activeRole === "all"
+          ? SHOWCASE_SCREENSHOTS
+          : SHOWCASE_SCREENSHOTS.filter((s) => s.role === activeRole);
+      }
+
+      function renderGallery() {
+        const shots = getVisibleScreenshots();
+        galleryForModal = shots;
+        document.getElementById("gallery-title").textContent = "Captured UI Gallery (" + shots.length + ")";
+        const grid = document.getElementById("gallery-grid");
+        grid.textContent = "";
+
+        shots.forEach((shot, idx) => {
+          const btn = el("button", "shot-card");
+          btn.type = "button";
+          btn.dataset.testid = "screenshot-card-" + shot.id;
+
+          const thumb = el("div", "shot-thumb");
+          const img = document.createElement("img");
+          img.src = "screenshots/" + shot.filename;
+          img.alt = shot.title;
+          img.loading = "lazy";
+          thumb.appendChild(img);
+          btn.appendChild(thumb);
+
+          const body = el("div", "shot-body");
+          const top = el("div", "shot-top");
+          top.appendChild(el("span", "pill-role role-" + shot.role, shot.roleLabel));
+          top.appendChild(el("code", "chapter-route", shot.route));
+          body.appendChild(top);
+          body.appendChild(el("h3", "shot-title", shot.title));
+          body.appendChild(el("p", "shot-caption", shot.caption));
+          btn.appendChild(body);
+
+          btn.addEventListener("click", () => openLightbox(idx, shots));
+          grid.appendChild(btn);
+        });
+      }
+
+      function openLightbox(index, list) {
+        galleryForModal = list;
+        lightboxIndex = index;
+        const shot = galleryForModal[index];
+        if (!shot) return;
+
+        const badges = document.getElementById("lightbox-badges");
+        badges.textContent = "";
+        badges.appendChild(el("span", "pill-role role-" + shot.role, shot.roleLabel));
+        badges.appendChild(el("code", "route-code", shot.route));
+        badges.appendChild(el("span", "chapter-route", (index + 1) + " / " + galleryForModal.length));
+
+        document.getElementById("lightbox-title").textContent = shot.title;
+        const img = document.getElementById("lightbox-img");
+        img.src = "screenshots/" + shot.filename;
+        img.alt = shot.title;
+        document.getElementById("lightbox-caption").textContent = shot.caption;
+        document.getElementById("lightbox").classList.add("open");
+      }
+
+      function closeLightbox() {
+        lightboxIndex = null;
+        document.getElementById("lightbox").classList.remove("open");
+      }
+
+      document.getElementById("lightbox-backdrop").addEventListener("click", closeLightbox);
+      document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+      document.getElementById("lightbox-prev").addEventListener("click", () => {
+        if (lightboxIndex === null) return;
+        openLightbox((lightboxIndex - 1 + galleryForModal.length) % galleryForModal.length, galleryForModal);
+      });
+      document.getElementById("lightbox-next").addEventListener("click", () => {
+        if (lightboxIndex === null) return;
+        openLightbox((lightboxIndex + 1) % galleryForModal.length, galleryForModal);
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if (lightboxIndex === null) return;
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") {
+          openLightbox((lightboxIndex - 1 + galleryForModal.length) % galleryForModal.length, galleryForModal);
+        }
+        if (e.key === "ArrowRight") {
+          openLightbox((lightboxIndex + 1) % galleryForModal.length, galleryForModal);
+        }
+      });
+
+      function renderAll() {
+        renderTabs();
+        renderTours();
+        renderGallery();
+      }
+
+      renderAll();
+    </script>
+  </body>
+</html>
